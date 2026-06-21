@@ -1,0 +1,4 @@
+offset_s,plate_c,probe_c,stir_rpm,ramp_c_per_hour,comment
+0,50,,200,10,Warm start
+300,100,,500,,Increase heat and stirring
+900,25,,0,,Cool down

@@ -1,0 +1,2055 @@
+;
+; DHC11 - 68HC11 Disassembler v1.1 (c) Copyright 2000 Tech Edge Pty. Ltd.
+;
+;		http://www.techedge.com.au/utils/dhc11.htm
+;
+;
+; Disassembly of plate_rom.bin - from $F000 to $FFFF
+;
+PORTA	=	$0000
+PORTC	=	$0003
+PORTB	=	$0004
+DDRB	=	$0006
+DDRC	=	$0007
+PORTD	=	$0008
+DDRD	=	$0009
+L0022	=	$0022
+PACTL	=	$0026
+L0028	=	$0028
+L0029	=	$0029
+L002A	=	$002A
+BAUD	=	$002B
+SCCR2	=	$002D
+SCSR	=	$002E
+SCDR	=	$002F
+L0039	=	$0039
+L003A	=	$003A
+Fmt_40	=	$0040
+Fmt_Nib1 =	$0041
+Fmt_Nib2 =	$0042
+Fmt_Nib3 =	$0043
+Fmt_Nib4 =	$0044
+L0045	=	$0045
+L0046	=	$0046
+DecAccum =	$0047
+L0048	=	$0048
+Flag49	=	$0049
+Flag4A	=	$004A
+Flag4B	=	$004B
+L004C	=	$004C		; mixed control flags: beep pattern, scan gating, setpoint-change state
+L0051	=	$0051
+L0053	=	$0053
+L0055	=	$0055
+Scan_B0	=	$0057
+Scan_W1	=	$0058
+ScanSelector =	$005A
+L005B	=	$005B
+L005C	=	$005C
+L005D	=	$005D
+L005E	=	$005E
+L005F	=	$005F
+L0060	=	$0060
+L0061	=	$0061
+L0062	=	$0062
+L0063	=	$0063
+L0064	=	$0064
+L0065	=	$0065
+Reply_66 =	$0066
+Reply_67 =	$0067
+Reply_68 =	$0068
+Reply_69 =	$0069
+Reply_6A =	$006A
+L006B	=	$006B
+L0071	=	$0071
+L0072	=	$0072
+L0073	=	$0073
+StirDriveWord =	$0074
+L0076	=	$0076		; short countdown used by LF2AB/LF953
+L0077	=	$0077		; beep pattern countdown / dash formatter helper
+L0078	=	$0078		; beep pattern phase countdown
+L0079	=	$0079		; beep pattern repeat countdown
+L007B	=	$007B
+L007C	=	$007C
+Value_007D =	$007D
+Value_007F =	$007F
+L0081	=	$0081
+L0083	=	$0083
+L0085	=	$0085
+L0087	=	$0087
+L0089	=	$0089
+L008B	=	$008B
+L008D	=	$008D
+L008F	=	$008F
+Value_0091 =	$0091
+L0093	=	$0093
+L0094	=	$0094
+L0096	=	$0096
+Value_0098 =	$0098
+L009A	=	$009A
+L009B	=	$009B
+TachCount =	$009C
+TachCountPrev =	$009D
+PortDPrev =	$009E
+StirTrim =	$009F
+L00A0	=	$00A0
+StirTickDiv =	$00A2
+Value_A3 =	$00A3
+ChangeFlag_A4 =	$00A4
+L00A5	=	$00A5
+L00A6	=	$00A6
+L00A7	=	$00A7
+L00A8	=	$00A8
+StirAdjustDiv =	$00A9
+Value_AA =	$00AA
+L00AB	=	$00AB
+PortBShadow_or_Flags =	$00AC
+Value_00AD =	$00AD
+Value_00AE =	$00AE
+L00AF	=	$00AF
+L00B0	=	$00B0		; startup scan selector seed
+Status_B1 =	$00B1		; serial-visible mode bits: 0x08 probe target, 0x10 plate target
+StirTarget =	$00B2
+StirMeasured =	$00B3
+SerialArgCount =	$00B4
+L00B5	=	$00B5		; current serial command byte / parser lead byte
+Snapshot_Type =	$00B6	; TX byte count remaining for pending formatted reply
+Snapshot_0098 =	$00B7
+Snapshot_0091 =	$00B9
+Snapshot_007D =	$00BB
+Snapshot_007F =	$00BD
+Snapshot_B3 =	$00BF
+Snapshot_B1 =	$00C0
+L00C1	=	$00C1
+H11Vec_00 =	$E000
+;
+	org	$F000
+;
+;
+F000	                Reset:
+F000	8E 00 FF        	ldS	#$00FF
+F003	86 3A           	ldaA	#$3A
+F005	97 39           	staA	L0039
+F007	86 08           	ldaA	#$08
+F009	97 00           	staA	PORTA
+F00B	14 26 08        	bset	PACTL, #%00001000
+F00E	86 FF           	ldaA	#$FF
+F010	97 06           	staA	DDRB
+F012	86 83           	ldaA	#$83
+F014	97 03           	staA	PORTC
+F016	86 8F           	ldaA	#$8F
+F018	97 07           	staA	DDRC
+F01A	86 10           	ldaA	#$10
+F01C	97 08           	staA	PORTD
+F01E	86 FA           	ldaA	#$FA
+F020	97 09           	staA	DDRD
+F022	86 1D           	ldaA	#$1D
+F024	97 28           	staA	L0028
+F026	86 34           	ldaA	#$34
+F028	97 2B           	staA	BAUD
+F02A	86 0C           	ldaA	#$0C
+F02C	97 2D           	staA	SCCR2
+F02E	4F              	clrA
+F02F	CE 00 BF        	ldX	#$00BF
+F032	A7 40           LF032	staA	64, X
+F034	09              	decX
+F035	26 FB           	bne	LF032
+F037	86 01           	ldaA	#$01
+F039	97 62           	staA	L0062
+F03B	97 A3           	staA	Value_A3
+F03D	97 A9           	staA	StirAdjustDiv
+F03F	97 A2           	staA	StirTickDiv
+F041	97 A6           	staA	L00A6
+F043	97 A8           	staA	L00A8
+F045	97 A7           	staA	L00A7
+F047	97 A4           	staA	ChangeFlag_A4
+F049	97 A5           	staA	L00A5
+F04B	97 AA           	staA	Value_AA
+F04D	CE 0E 10        	ldX	#$0E10
+F050	DF 55           	stX	L0055
+F052	CE 0D 2F        	ldX	#$0D2F
+F055	DF A0           	stX	L00A0
+F057	86 51           	ldaA	#$51
+F059	97 B0           	staA	L00B0
+F05B	CC FF FF        	ldD	#$FFFF
+F05E	DD 74           	stD	StirDriveWord
+F060	14 4B 08        	bset	Flag4B, #%00001000
+F063	86 50           	ldaA	#$50
+F065	BD FE 1B        	call	PortB_ScanNormal
+F068	96 57           	ldaA	Scan_B0
+F06A	81 D5           	cmpA	#$D5
+F06C	26 26           	bne	LF094
+F06E	86 52           	ldaA	#$52
+F070	BD FE 1B        	call	PortB_ScanNormal
+F073	13 57 20 3E     	brclr	Scan_B0, #%00100000, LF0B5
+F077	96 57           	ldaA	Scan_B0
+F079	97 B1           	staA	Status_B1
+F07B	DC 58           	ldD	Scan_W1
+F07D	DD 98           	stD	Value_0098
+F07F	86 51           	ldaA	#$51
+F081	BD FE 1B        	call	PortB_ScanNormal
+F084	96 57           	ldaA	Scan_B0
+F086	97 B2           	staA	StirTarget
+F088	DC 58           	ldD	Scan_W1
+F08A	DD 91           	stD	Value_0091
+F08C	BD F2 F9        	call	InitAfterScan
+F08F	14 4A 20        	bset	Flag4A, #%00100000
+F092	20 21           	jr	LF0B5
+;
+F094	86 52           LF094	ldaA	#$52
+F096	4A              LF096	decA
+F097	7F 00 57        	clr	>Scan_B0
+F09A	BD FE 16        	call	PortB_ScanSpecial
+F09D	4D              	tstA
+F09E	26 F6           	bne	LF096
+F0A0	86 D5           	ldaA	#$D5
+F0A2	97 57           	staA	Scan_B0
+F0A4	86 50           	ldaA	#$50
+F0A6	BD FE 16        	call	PortB_ScanSpecial
+F0A9	BD FE 1B        	call	PortB_ScanNormal
+F0AC	96 57           	ldaA	Scan_B0
+F0AE	81 D5           	cmpA	#$D5
+F0B0	27 03           	beq	LF0B5
+F0B2	15 4B 08        	bclr	Flag4B, #%00001000
+F0B5	0E              LF0B5	ei
+F0B6	15 4B 20        	bclr	Flag4B, #%00100000
+F0B9	13 4B 20 FC     LF0B9	brclr	Flag4B, #%00100000, LF0B9
+F0BD	15 4B 20        	bclr	Flag4B, #%00100000
+F0C0	CC 05 1E        	ldD	#$051E
+F0C3	83 00 01        LF0C3	subD	#$0001
+F0C6	26 FB           	bne	LF0C3
+F0C8	C6 B4           	ldaB	#$B4
+F0CA	13 4B 20 05     	brclr	Flag4B, #%00100000, LF0D3
+F0CE	14 4B 04        	bset	Flag4B, #%00000100
+F0D1	C6 96           	ldaB	#$96
+F0D3	D7 9F           LF0D3	staB	StirTrim
+F0D5	14 22 80        	bset	L0022, #%10000000
+F0D8	BD F2 AB        LF0D8	call	LF2AB
+F0DB	BD F0 EE        LF0DB	call	LF0EE
+F0DE	CE FE C4        	ldX	#$FEC4
+F0E1	BD F2 97        	call	LF297
+F0E4	24 F5           	bcc	LF0DB
+F0E6	16              	tAB
+F0E7	BD F2 A6        	call	LF2A6
+F0EA	25 EF           	bcs	LF0DB
+F0EC	20 EA           	jr	LF0D8
+;
+F0EE	BD F0 F9        LF0EE:	call	SciParser
+F0F1	96 6B           	ldaA	L006B
+F0F3	27 F9           	beq	LF0EE
+F0F5	7F 00 6B        	clr	>L006B
+F0F8	39              	ret
+;
+F0F9	                SciParser:	; top-level SCI parser: immediate, raw16le, decimal+CR
+F0F9	13 2E 20 1A     	brclr	SCSR, #%00100000, LF117
+F0FD	D6 2F           	ldaB	SCDR
+F0FF	86 FF           	ldaA	#$FF
+F101	97 C1           	staA	L00C1
+F103	96 B4           	ldaA	SerialArgCount
+F105	26 33           	bne	LF13A
+F107	D7 B5           	staB	L00B5
+F109	17              	tBA
+F10A	84 7F           	andA	#%01111111
+F10C	CE FF 0A        	ldX	#$FF0A
+F10F	BD F2 97        	call	LF297
+F112	24 05           	bcc	LF119
+F114	BD F2 A6        	call	LF2A6
+F117	20 1F           LF117	jr	LF138
+;
+F119	CE FF 2F        LF119	ldX	#$FF2F
+F11C	BD F2 97        	call	LF297
+F11F	24 06           	bcc	LF127
+F121	86 02           	ldaA	#$02
+F123	97 B4           	staA	SerialArgCount
+F125	20 0C           	jr	LF133
+;
+F127	CE FF 3C        LF127	ldX	#$FF3C
+F12A	BD F2 97        	call	LF297
+F12D	24 77           	bcc	LF1A6
+F12F	86 FF           	ldaA	#$FF
+F131	97 B4           	staA	SerialArgCount
+F133	CE 00 00        LF133	ldX	#$0000
+F136	DF 47           	stX	DecAccum
+F138	20 6F           LF138	jr	LF1A9
+;
+F13A	81 FF           LF13A	cmpA	#$FF
+F13C	26 3D           	bne	LF17B
+F13E	C4 7F           	andB	#%01111111
+F140	C1 0D           	cmpB	#$0D
+F142	26 18           	bne	LF15C
+F144	96 B5           	ldaA	L00B5
+F146	84 7F           	andA	#%01111111
+F148	CE FF 75        	ldX	#$FF75
+F14B	BD F2 97        	call	LF297
+F14E	DC 47           	ldD	DecAccum
+F150	BD F2 A6        	call	LF2A6
+F153	25 51           	bcs	LF1A6
+F155	DD 47           	stD	DecAccum
+F157	CE FF 3C        	ldX	#$FF3C
+F15A	20 3E           	jr	LF19A
+;
+F15C	C1 30           LF15C	cmpB	#$30
+F15E	25 49           	bcs	LF1A9
+F160	C1 3A           	cmpB	#$3A
+F162	24 45           	bcc	LF1A9
+F164	C4 0F           	andB	#%00001111
+F166	37              	pushB
+F167	DC 47           	ldD	DecAccum
+F169	BD FD 74        	call	Fmt_ByteToWord
+F16C	24 03           	bcc	LF171
+F16E	33              	popB
+F16F	20 35           	jr	LF1A6
+;
+F171	DD 47           LF171	stD	DecAccum
+F173	33              	popB
+F174	4F              	clrA
+F175	D3 47           	addD	DecAccum
+F177	DD 47           	stD	DecAccum
+F179	20 2E           	jr	LF1A9
+;
+F17B	96 47           LF17B	ldaA	DecAccum
+F17D	97 48           	staA	L0048
+F17F	D7 47           	staB	DecAccum
+F181	7A 00 B4        	dec	>SerialArgCount
+F184	26 23           	bne	LF1A9
+F186	CE FF 68        	ldX	#$FF68
+F189	96 B5           	ldaA	L00B5
+F18B	84 7F           	andA	#%01111111
+F18D	BD F2 97        	call	LF297
+F190	DC 47           	ldD	DecAccum
+F192	BD F2 A6        	call	LF2A6
+F195	25 0F           	bcs	LF1A6
+F197	CE FF 2F        	ldX	#$FF2F
+F19A	96 B5           LF19A	ldaA	L00B5
+F19C	84 7F           	andA	#%01111111
+F19E	BD F2 97        	call	LF297
+F1A1	DC 47           	ldD	DecAccum
+F1A3	BD F2 A6        	call	LF2A6
+F1A6	7F 00 B4        LF1A6	clr	>SerialArgCount
+F1A9	D6 B6           LF1A9	ldaB	Snapshot_Type
+F1AB	27 0F           	beq	LF1BC
+F1AD	13 2E 80 0B     	brclr	SCSR, #%10000000, LF1BC
+F1B1	CE 00 B6        	ldX	#$00B6
+F1B4	3A              	aBX
+F1B5	A6 00           	ldaA	0, X
+F1B7	97 2F           	staA	SCDR
+F1B9	7A 00 B6        	dec	>Snapshot_Type
+F1BC	BD F2 8E        LF1BC	call	LF28E
+F1BF	                PortB_ChangePoll:
+F1BF	7F 00 06        	clr	>DDRB
+F1C2	01              	nop
+F1C3	01              	nop
+F1C4	01              	nop
+F1C5	96 04           	ldaA	PORTB
+F1C7	C6 FF           	ldaB	#$FF
+F1C9	D7 06           	staB	DDRB
+F1CB	16              	tAB
+F1CC	98 AC           	xorA	PortBShadow_or_Flags
+F1CE	D7 AC           	staB	PortBShadow_or_Flags
+F1D0	84 01           	andA	#%00000001
+F1D2	27 04           	beq	LF1D8
+F1D4	86 01           	ldaA	#$01
+F1D6	97 A4           	staA	ChangeFlag_A4
+F1D8	13 B1 18 10     LF1D8	brclr	Status_B1, #%00011000, LF1EC
+F1DC	DC 98           	ldD	Value_0098
+F1DE	27 0C           	beq	LF1EC
+F1E0	12 B1 10 04     	brset	Status_B1, #%00010000, LF1E8
+F1E4	DC 7F           	ldD	Value_007F
+F1E6	20 02           	jr	LF1EA
+;
+F1E8	DC 7D           LF1E8	ldD	Value_007D
+F1EA	26 05           LF1EA	bne	LF1F1
+F1EC	7F 00 9B        LF1EC	clr	>L009B
+F1EF	20 3E           	jr	LF22F
+;
+F1F1	7D 00 9B        LF1F1	tst	>L009B
+F1F4	26 16           	bne	LF20C
+F1F6	BD F2 F9        	call	InitAfterScan
+F1F9	7F 00 9A        	clr	>L009A
+F1FC	DC 93           	ldD	L0093
+F1FE	1A 93 91        	cmpD	Value_0091
+F201	25 03           	bcs	LF206
+F203	7A 00 9A        	dec	>L009A
+F206	86 01           LF206	ldaA	#$01
+F208	97 9B           	staA	L009B
+F20A	20 23           	jr	LF22F
+;
+F20C	96 9B           LF20C	ldaA	L009B
+F20E	4A              	decA
+F20F	26 1E           	bne	LF22F
+F211	DC 93           	ldD	L0093
+F213	37              	pushB
+F214	36              	pushA
+F215	1A 93 91        	cmpD	Value_0091
+F218	49              	rolA
+F219	36              	pushA
+F21A	DC 96           	ldD	L0096
+F21C	1A 93 91        	cmpD	Value_0091
+F21F	49              	rolA
+F220	33              	popB
+F221	1B              	aBA
+F222	46              	rorA
+F223	32              	popA
+F224	33              	popB
+F225	24 0A           	bcc	LF231
+F227	DC 91           	ldD	Value_0091
+F229	DD 93           	stD	L0093
+F22B	86 02           	ldaA	#$02
+F22D	97 9B           	staA	L009B
+F22F	DC 93           LF22F	ldD	L0093
+F231	DD 96           LF231	stD	L0096
+F233	13 4A 40 56     	brclr	Flag4A, #%01000000, LF28D
+F237	12 4C 04 52     	brset	L004C, #%00000100, LF28D
+F23B	12 4C 40 29     	brset	L004C, #%01000000, LF268
+F23F	                ScanScheduler:
+F23F	96 5A           	ldaA	ScanSelector
+F241	81 4B           	cmpA	#$4B
+F243	27 1E           	beq	LF263
+F245	4C              	incA
+F246	97 5A           	staA	ScanSelector
+F248	BD FE 1B        	call	PortB_ScanNormal
+F24B	96 57           	ldaA	Scan_B0
+F24D	27 14           	beq	LF263
+F24F	CE FE C4        	ldX	#$FEC4
+F252	BD F2 97        	call	LF297
+F255	24 0C           	bcc	LF263
+F257	16              	tAB
+F258	84 88           	andA	#%10001000
+F25A	27 02           	beq	LF25E
+F25C	DC 58           	ldD	Scan_W1
+F25E	BD F2 A6        LF25E	call	LF2A6
+F261	20 2A           	jr	LF28D
+;
+F263	15 4A 40        LF263	bclr	Flag4A, #%01000000
+F266	20 25           	jr	LF28D
+;
+F268	DC 7F           LF268	ldD	Value_007F
+F26A	12 B1 08 02     	brset	Status_B1, #%00001000, LF270
+F26E	DC 7D           	ldD	Value_007D
+F270	27 1B           LF270	beq	LF28D
+F272	1A 93 91        	cmpD	Value_0091
+F275	49              	rolA
+F276	36              	pushA
+F277	12 B1 08 04     	brset	Status_B1, #%00001000, LF27F
+F27B	DC 87           	ldD	L0087
+F27D	20 02           	jr	LF281
+;
+F27F	DC 85           LF27F	ldD	L0085
+F281	1A 93 91        LF281	cmpD	Value_0091
+F284	49              	rolA
+F285	33              	popB
+F286	1B              	aBA
+F287	46              	rorA
+F288	24 03           	bcc	LF28D
+F28A	15 4C 40        	bclr	L004C, #%01000000
+F28D	39              LF28D	ret
+;
+F28E	C6 55           LF28E:	ldaB	#$55
+F290	D7 3A           	staB	L003A
+F292	C6 AA           	ldaB	#$AA
+F294	D7 3A           	staB	L003A
+F296	39              	ret
+;
+F297	6D 00           LF297:	tst	0, X
+F299	27 0A           	beq	LF2A5
+F29B	A1 00           	cmpA	0, X
+F29D	27 05           	beq	LF2A4
+F29F	08              	incX
+F2A0	08              	incX
+F2A1	08              	incX
+F2A2	20 F3           	jr	LF297
+;
+F2A4	0D              LF2A4	sec
+F2A5	39              LF2A5	ret
+;
+F2A6	08              LF2A6:	incX
+F2A7	EE 00           	ldX	0, X
+F2A9	6E 00           	jmp	0, X
+;
+F2AB	86 0F           LF2AB:	ldaA	#$0F
+F2AD	97 76           	staA	L0076
+F2AF	14 4C 20        	bset	L004C, #%00100000
+F2B2	39              	ret
+;
+F2B3	                Cmd_G_or_p:	; trigger 3-chirp alarm pattern used at timer expiry
+F2B3	86 03           	ldaA	#$03
+F2B5	97 77           	staA	L0077
+F2B7	86 06           	ldaA	#$06
+F2B9	97 78           	staA	L0078
+F2BB	86 09           	ldaA	#$09
+F2BD	97 79           	staA	L0079
+F2BF	14 4C 08        	bset	L004C, #%00001000
+F2C2	39              	ret
+;
+F2C3	                Cmd_32:
+F2C3	96 B0           	ldaA	L00B0
+F2C5	81 51           	cmpA	#$51
+F2C7	27 04           	beq	LF2CD
+F2C9	81 52           	cmpA	#$52
+F2CB	26 04           	bne	Cmd_C_or_e
+F2CD	86 01           LF2CD	ldaA	#$01
+F2CF	97 A4           	staA	ChangeFlag_A4
+F2D1	                Cmd_C_or_e:	; clear active probe/plate target mode bits
+F2D1	15 B1 18        	bclr	Status_B1, #%00011000
+F2D4	7F 00 72        	clr	>L0072
+F2D7	BD F3 6E        	call	Push_B2_0091_ToScan
+F2DA	39              	ret
+;
+F2DB	                Cmd_5A:
+F2DB	14 4C 40        	bset	L004C, #%01000000
+F2DE	                Cmd_a_or_b:	; decimal probe target setter (C/F already normalized to raw)
+F2DE	15 B1 18        	bclr	Status_B1, #%00011000
+F2E1	14 B1 08        	bset	Status_B1, #%00001000
+F2E4	20 09           	jr	LF2EF
+;
+;
+F2E6	                	db	$14, $4C, $40
+;
+F2E9	                Cmd_c_or_d:	; decimal plate target setter (C/F already normalized to raw)
+F2E9	15 B1 18        	bclr	Status_B1, #%00011000
+F2EC	14 B1 10        	bset	Status_B1, #%00010000
+F2EF	DD 91           LF2EF	stD	Value_0091
+F2F1	7F 00 9B        	clr	>L009B
+F2F4	BD F3 6E        	call	Push_B2_0091_ToScan
+F2F7	DC 91           	ldD	Value_0091
+F2F9	                InitAfterScan:
+F2F9	DD 93           	stD	L0093
+F2FB	83 2B F2        	subD	#$2BF2
+F2FE	24 01           	bcc	LF301
+F300	4F              	clrA
+F301	13 B1 10 03     LF301	brclr	Status_B1, #%00010000, LF308
+F305	44              	lsrA
+F306	20 04           	jr	LF30C
+;
+F308	2A 02           LF308	bpl	LF30C
+F30A	86 7F           	ldaA	#$7F
+F30C	97 7B           LF30C	staA	L007B
+F30E	0C              	clc
+F30F	39              	ret
+;
+F310	5F              LF310:	clrB
+F311	                StirTargetZero:
+F311	D7 B2           	staB	StirTarget
+F313	BD F3 6E        	call	Push_B2_0091_ToScan
+F316	39              	ret
+;
+;
+F317	                	db	$14, $4C, $04, $15, $4B, $10, $DD, $AD, $7F, $00
+F321	                	db	$AF, $20, $0B, $14, $4C, $04, $15, $4B, $10, $DD
+F32B	                	db	$AE, $7F, $00, $AD, $C3, $00, $00, $26, $05, $15
+F335	                	db	$4C, $04, $20, $07, $86, $0A, $97, $A3, $14, $4B
+F33F	                	db	$10, $0C, $39
+;
+F342	                Cmd_E_or_g_or_h:	; raw/decimal ramp setter
+F342	DD 98           	stD	Value_0098
+F344	26 05           	bne	LF34B
+F346	DC 91           	ldD	Value_0091
+F348	BD F2 F9        	call	InitAfterScan
+F34B	BD F3 6E        LF34B	call	Push_B2_0091_ToScan
+F34E	0C              	clc
+F34F	39              	ret
+;
+F350	                Cmd_33:
+F350	0F              	di
+F351	96 4A           	ldaA	Flag4A
+F353	88 10           	xorA	#%00010000
+F355	97 4A           	staA	Flag4A
+F357	0E              	ei
+F358	0C              	clc
+F359	39              	ret
+;
+;
+F35A	                	db	$12, $4B, $08, $02, $0D, $39, $96, $B1, $88, $20
+F364	                	db	$97, $B1, $0F, $D6, $4A, $C8, $20, $D7, $4A, $0E
+;
+F36E	                Push_B2_0091_ToScan:
+F36E	96 B2           	ldaA	StirTarget
+F370	97 57           	staA	Scan_B0
+F372	DC 91           	ldD	Value_0091
+F374	DD 58           	stD	Scan_W1
+F376	86 51           	ldaA	#$51
+F378	BD FE 16        	call	PortB_ScanSpecial
+F37B	96 B1           	ldaA	Status_B1
+F37D	97 57           	staA	Scan_B0
+F37F	DC 98           	ldD	Value_0098
+F381	DD 58           	stD	Scan_W1
+F383	86 52           	ldaA	#$52
+F385	BD FE 16        	call	PortB_ScanSpecial
+F388	0C              	clc
+F389	39              	ret
+;
+F38A	                Cmd_64:
+F38A	BD FD 6C        	call	LFD6C
+F38D	24 0D           	bcc	Cmd_41_or_42
+F38F	39              	ret
+;
+F390	                Cmd_61_or_63:
+F390	BD FD 64        	call	LFD64
+F393	24 07           	bcc	Cmd_41_or_42
+F395	39              	ret
+;
+F396	                Cmd_51_or_52:
+F396	BD FD 60        	call	LFD60
+F399	24 01           	bcc	Cmd_41_or_42
+F39B	39              	ret
+;
+F39C	                Cmd_41_or_42:
+F39C	1A 83 23 28     	cmpD	#$2328
+F3A0	25 30           	bcs	LF3D2
+F3A2	1A 83 AF C9     	cmpD	#$AFC9
+F3A6	24 2A           	bcc	LF3D2
+F3A8	0C              	clc
+F3A9	39              	ret
+;
+F3AA	                Cmd_67_or_68:
+F3AA	BD FD 44        	call	LFD44
+F3AD	24 0D           	bcc	Cmd_45
+F3AF	39              	ret
+;
+F3B0	                Cmd_66:
+F3B0	BD FD 49        	call	LFD49
+F3B3	24 07           	bcc	Cmd_45
+F3B5	39              	ret
+;
+F3B6	                Cmd_11_or_33:
+F3B6	BD FD 40        	call	LFD40
+F3B9	24 01           	bcc	Cmd_45
+F3BB	39              	ret
+;
+F3BC	                Cmd_45:
+F3BC	1A 83 13 84     	cmpD	#$1384
+F3C0	24 10           	bcc	LF3D2
+F3C2	0C              	clc
+F3C3	39              	ret
+;
+F3C4	                Cmd_53_or_66:
+F3C4	CE 00 0A        	ldX	#$000A
+F3C7	BD FD FC        	call	LFDFC
+F3CA	                Cmd_44:
+F3CA	1A 83 00 97     	cmpD	#$0097
+F3CE	24 02           	bcc	LF3D2
+F3D0	0C              	clc
+F3D1	39              	ret
+;
+F3D2	0D              LF3D2	sec
+F3D3	39              	ret
+;
+F3D4	                Cmd_12_or_13:
+F3D4	BD FD C9        	call	Fmt_Helper2
+F3D7	0C              	clc
+F3D8	39              	ret
+;
+F3D9	                Cmd_F_Snapshot:	; build 10-byte binary snapshot frame for command F
+F3D9	96 B1           	ldaA	Status_B1
+F3DB	97 C0           	staA	Snapshot_B1
+F3DD	96 B3           	ldaA	StirMeasured
+F3DF	97 BF           	staA	Snapshot_B3
+F3E1	DC 7F           	ldD	Value_007F
+F3E3	DD BD           	stD	Snapshot_007F
+F3E5	DC 7D           	ldD	Value_007D
+F3E7	DD BB           	stD	Snapshot_007D
+F3E9	DC 91           	ldD	Value_0091
+F3EB	DD B9           	stD	Snapshot_0091
+F3ED	DC 98           	ldD	Value_0098
+F3EF	DD B7           	stD	Snapshot_0098
+F3F1	86 0A           	ldaA	#$0A
+F3F3	97 B6           	staA	Snapshot_Type
+F3F5	39              	ret
+;
+F3F6	                Cmd_69:	; command i: probe temperature in C
+F3F6	DC 7F           	ldD	Value_007F
+F3F8	20 06           	jr	LF400
+;
+F3FA	                Cmd_j:	; command j: probe temperature in F
+F3FA	DC 7F           	ldD	Value_007F
+F3FC	20 0B           	jr	LF409
+;
+F3FE	                Cmd_k:	; command k: plate temperature in C
+F3FE	DC 7D           	ldD	Value_007D
+F400	27 51           LF400	beq	LF453
+F402	BD FD B5        	call	LFDB5
+F405	20 1D           	jr	LF424
+;
+F407	                Cmd_l:	; command l: plate temperature in F
+F407	DC 7D           	ldD	Value_007D
+F409	27 48           LF409	beq	LF453
+F40B	BD FD BF        	call	LFDBF
+F40E	20 14           	jr	LF424
+;
+F410	                Cmd_m_MeasuredStir:	; command m: measured stir speed in RPM
+F410	D6 B3           	ldaB	StirMeasured
+F412	4F              	clrA
+F413	BD FD 74        	call	Fmt_ByteToWord
+F416	20 0C           	jr	LF424
+;
+F418	                Cmd_n:	; command n: ramp in C/hour
+F418	DC 98           	ldD	Value_0098
+F41A	BD FD 52        	call	LFD52
+F41D	20 05           	jr	LF424
+;
+F41F	                Cmd_o:	; command o: ramp in F/hour
+F41F	DC 98           	ldD	Value_0098
+F421	BD FD 59        	call	LFD59
+F424	BD FD C9        LF424	call	Fmt_Helper2
+F427	CE 00 BC        	ldX	#$00BC
+F42A	37              	pushB
+F42B	BD F4 64        	call	LF464
+F42E	32              	popA
+F42F	BD F4 64        	call	LF464
+F432	86 0D           	ldaA	#$0D
+F434	BD F4 71        	call	LF471
+F437	86 0A           	ldaA	#$0A
+F439	BD F4 71        	call	LF471
+F43C	CE 00 BC        	ldX	#$00BC
+F43F	C6 06           	ldaB	#$06
+F441	A6 00           LF441	ldaA	0, X
+F443	84 7F           	andA	#%01111111
+F445	81 30           	cmpA	#$30
+F447	26 06           	bne	LF44F
+F449	09              	decX
+F44A	5A              	decB
+F44B	C1 03           	cmpB	#$03
+F44D	26 F2           	bne	LF441
+F44F	D7 B6           LF44F	staB	Snapshot_Type
+F451	0D              	sec
+F452	39              	ret
+;
+F453	CE 00 B8        LF453	ldX	#$00B8
+F456	86 0D           	ldaA	#$0D
+F458	BD F4 71        	call	LF471
+F45B	86 0A           	ldaA	#$0A
+F45D	BD F4 71        	call	LF471
+F460	C6 02           	ldaB	#$02
+F462	20 EB           	jr	LF44F
+;
+F464	36              LF464:	pushA
+F465	44              	lsrA
+F466	44              	lsrA
+F467	44              	lsrA
+F468	44              	lsrA
+F469	BD F4 6F        	call	LF46F
+F46C	32              	popA
+F46D	84 0F           	andA	#%00001111
+F46F	8A 30           LF46F:	oraA	#%00110000
+F471	7D 00 B5        LF471:	tst	>L00B5
+F474	2A 02           	bpl	LF478
+F476	8A 80           	oraA	#%10000000
+F478	A7 00           LF478	staA	0, X
+F47A	09              	decX
+F47B	39              	ret
+;
+F47C	                Cmd_41_legacy:
+F47C	BD F4 A2        	call	LF4A2
+F47F	24 1F           	bcc	LF4A0
+F481	13 4B 08 08     	brclr	Flag4B, #%00001000, LF48D
+F485	81 33           	cmpA	#$33
+F487	26 04           	bne	LF48D
+F489	D7 B0           	staB	L00B0
+F48B	20 02           	jr	LF48F
+;
+F48D	97 B0           LF48D	staA	L00B0
+F48F	C6 01           LF48F	ldaB	#$01
+F491	D7 A4           	staB	ChangeFlag_A4
+F493	8A 80           	oraA	#%10000000
+F495	CE FE C4        	ldX	#$FEC4
+F498	BD F2 97        	call	LF297
+F49B	DC 45           	ldD	L0045
+F49D	BD F2 A6        	call	LF2A6
+F4A0	0C              LF4A0	clc
+F4A1	39              	ret
+;
+F4A2	96 B0           LF4A2:	ldaA	L00B0
+F4A4	36              	pushA
+F4A5	7F 00 B0        	clr	>L00B0
+F4A8	86 0B           	ldaA	#$0B
+F4AA	97 66           	staA	Reply_66
+F4AC	13 4B 08 08     	brclr	Flag4B, #%00001000, LF4B8
+F4B0	15 49 40        	bclr	Flag49, #%01000000
+F4B3	15 4A 0F        	bclr	Flag4A, #%00001111
+F4B6	20 06           	jr	LF4BE
+;
+F4B8	15 49 C0        LF4B8	bclr	Flag49, #%11000000
+F4BB	15 4A 0F        	bclr	Flag4A, #%00001111
+F4BE	15 4B 01        LF4BE	bclr	Flag4B, #%00000001
+F4C1	86 0A           LF4C1	ldaA	#$0A
+F4C3	97 67           	staA	Reply_67
+F4C5	97 68           	staA	Reply_68
+F4C7	97 69           	staA	Reply_69
+F4C9	97 6A           	staA	Reply_6A
+F4CB	14 4A 80        	bset	Flag4A, #%10000000
+F4CE	BD F2 AB        	call	LF2AB
+F4D1	BD F0 EE        LF4D1	call	LF0EE
+F4D4	81 42           	cmpA	#$42
+F4D6	26 0C           	bne	LF4E4
+F4D8	32              LF4D8	popA
+F4D9	97 B0           	staA	L00B0
+F4DB	15 4A 80        	bclr	Flag4A, #%10000000
+F4DE	86 01           	ldaA	#$01
+F4E0	97 A4           	staA	ChangeFlag_A4
+F4E2	0C              	clc
+F4E3	39              	ret
+;
+F4E4	81 13           LF4E4	cmpA	#$13
+F4E6	27 43           	beq	LF52B
+F4E8	81 12           	cmpA	#$12
+F4EA	27 44           	beq	LF530
+F4EC	81 52           	cmpA	#$52
+F4EE	27 49           	beq	LF539
+F4F0	81 51           	cmpA	#$51
+F4F2	27 4A           	beq	LF53E
+F4F4	12 4B 01 16     	brset	Flag4B, #%00000001, LF50E
+F4F8	81 53           	cmpA	#$53
+F4FA	27 47           	beq	LF543
+F4FC	12 4B 08 06     	brset	Flag4B, #%00001000, LF506
+F500	81 11           	cmpA	#$11
+F502	27 44           	beq	LF548
+F504	20 CB           	jr	LF4D1
+;
+F506	81 33           LF506	cmpA	#$33
+F508	27 3E           	beq	LF548
+F50A	13 49 80 C3     	brclr	Flag49, #%10000000, LF4D1
+F50E	81 41           LF50E	cmpA	#$41
+F510	26 BF           	bne	LF4D1
+F512	96 4B           	ldaA	Flag4B
+F514	88 01           	xorA	#%00000001
+F516	97 4B           	staA	Flag4B
+F518	84 01           	andA	#%00000001
+F51A	27 A5           	beq	LF4C1
+F51C	86 0D           	ldaA	#$0D
+F51E	97 67           	staA	Reply_67
+F520	97 68           	staA	Reply_68
+F522	97 69           	staA	Reply_69
+F524	97 6A           	staA	Reply_6A
+F526	BD F2 AB        	call	LF2AB
+F529	20 A6           	jr	LF4D1
+;
+F52B	14 4A 08        LF52B	bset	Flag4A, #%00001000
+F52E	20 03           	jr	LF533
+;
+F530	14 49 40        LF530	bset	Flag49, #%01000000
+F533	C6 0E           LF533	ldaB	#$0E
+F535	D7 66           	staB	Reply_66
+F537	20 16           	jr	LF54F
+;
+F539	14 4A 02        LF539	bset	Flag4A, #%00000010
+F53C	20 11           	jr	LF54F
+;
+F53E	14 4A 01        LF53E	bset	Flag4A, #%00000001
+F541	20 0C           	jr	LF54F
+;
+F543	14 4A 04        LF543	bset	Flag4A, #%00000100
+F546	20 07           	jr	LF54F
+;
+F548	12 4B 08 03     LF548	brset	Flag4B, #%00001000, LF54F
+F54C	14 49 80        	bset	Flag49, #%10000000
+F54F	36              LF54F	pushA
+F550	4F              LF550	clrA
+F551	5F              	clrB
+F552	DD 45           LF552	stD	L0045
+F554	BD FD C9        	call	Fmt_Helper2
+F557	BD FD 15        	call	SplitWordToNibbles
+F55A	BD FD 2F        	call	LFD2F
+F55D	BD F2 AB        	call	LF2AB
+F560	BD F0 EE        LF560	call	LF0EE
+F563	81 42           	cmpA	#$42
+F565	26 0A           	bne	LF571
+F567	96 45           	ldaA	L0045
+F569	9A 46           	oraA	L0046
+F56B	26 E3           	bne	LF550
+F56D	32              	popA
+F56E	7E F4 D8        	jmp	LF4D8
+;
+F571	81 41           LF571	cmpA	#$41
+F573	27 15           	beq	LF58A
+F575	BD FD EE        	call	LFDEE
+F578	96 67           	ldaA	Reply_67
+F57A	26 E4           	bne	LF560
+F57C	37              	pushB
+F57D	DC 45           	ldD	L0045
+F57F	BD FD 74        	call	Fmt_ByteToWord
+F582	DD 45           	stD	L0045
+F584	33              	popB
+F585	4F              	clrA
+F586	D3 45           	addD	L0045
+F588	20 C8           	jr	LF552
+;
+F58A	32              LF58A	popA
+F58B	36              	pushA
+F58C	CE FF 52        	ldX	#$FF52
+F58F	BD F2 97        	call	LF297
+F592	24 09           	bcc	LF59D
+F594	DC 45           	ldD	L0045
+F596	BD F2 A6        	call	LF2A6
+F599	25 C5           	bcs	LF560
+F59B	DD 45           	stD	L0045
+F59D	15 4A 80        LF59D	bclr	Flag4A, #%10000000
+F5A0	32              	popA
+F5A1	33              	popB
+F5A2	0D              	sec
+F5A3	39              	ret
+;
+;
+F5A4	                	db	$12, $4B, $08, $0C, $7D, $00, $B0, $27, $06, $D7
+F5AE	                	db	$B0, $86, $01, $97, $A4, $39, $96, $B0, $36, $7F
+F5B8	                	db	$00, $B0, $7F, $00, $5A, $15, $4C, $02, $BD, $F2
+F5C2	                	db	$AB, $96, $5A, $BD, $FE, $1B, $15, $49, $40, $15
+F5CC	                	db	$4A, $0F, $14, $49, $80, $12, $4C, $02, $34, $96
+F5D6	                	db	$5A, $26, $04, $C6, $0B, $20, $17, $96, $57, $84
+F5E0	                	db	$77, $BD, $FD, $EE, $13, $57, $80, $04, $86, $0A
+F5EA	                	db	$20, $0A, $13, $57, $08, $04, $86, $0D, $20, $02
+F5F4	                	db	$86, $0B, $DD, $69, $D6, $5A, $4F, $BD, $FD, $C9
+F5FE	                	db	$17, $CE, $00, $67, $BD, $FD, $1C, $86, $10, $97
+F608	                	db	$66, $BD, $F0, $F9, $12, $6E, $04, $0F, $96, $AB
+F612	                	db	$26, $25, $86, $32, $97, $AB, $BD, $F6, $7C, $25
+F61C	                	db	$EC, $20, $A4, $12, $6F, $04, $12, $96, $AB, $26
+F626	                	db	$12, $86, $32, $97, $AB, $BD, $F6, $96, $25, $D9
+F630	                	db	$15, $4C, $02, $20, $E8, $86, $96, $97, $AB, $13
+F63A	                	db	$4C, $02, $0F, $96, $57, $CE, $FF, $C3, $BD, $F2
+F644	                	db	$97, $24, $05, $DC, $58, $BD, $F2, $A6, $96, $6B
+F64E	                	db	$27, $B9, $7F, $00, $6B, $CE, $FF, $8B, $BD, $F2
+F658	                	db	$97, $24, $AE, $BD, $F2, $A6, $25, $03, $BD, $F2
+F662	                	db	$AB, $20, $B8
+;
+F665	                Tbl_11_Handler:
+F665	38              	popX
+F666	32              	popA
+F667	97 B0           	staA	L00B0
+F669	15 4A 80        	bclr	Flag4A, #%10000000
+F66C	86 01           	ldaA	#$01
+F66E	97 A4           	staA	ChangeFlag_A4
+F670	0C              	clc
+F671	39              	ret
+;
+F672	                Tbl_33_Handler:
+F672	12 4C 02 06     	brset	L004C, #%00000010, LF67C
+F676	96 57           	ldaA	Scan_B0
+F678	84 88           	andA	#%10001000
+F67A	26 15           	bne	LF691
+F67C	96 5A           LF67C	ldaA	ScanSelector
+F67E	81 4B           	cmpA	#$4B
+F680	27 0D           	beq	LF68F
+F682	4C              	incA
+F683	BD FE 1B        	call	PortB_ScanNormal
+F686	7D 00 57        	tst	>Scan_B0
+F689	27 04           	beq	LF68F
+F68B	97 5A           	staA	ScanSelector
+F68D	20 0B           	jr	LF69A
+;
+F68F	0D              LF68F	sec
+F690	39              	ret
+;
+F691	14 4C 02        LF691	bset	L004C, #%00000010
+F694	0C              	clc
+F695	39              	ret
+;
+F696	                Tbl_43_Handler:
+F696	13 4C 02 05     	brclr	L004C, #%00000010, LF69F
+F69A	15 4C 02        LF69A	bclr	L004C, #%00000010
+F69D	0C              	clc
+F69E	39              	ret
+;
+F69F	96 5A           LF69F	ldaA	ScanSelector
+F6A1	27 EC           	beq	LF68F
+F6A3	4A              	decA
+F6A4	97 5A           	staA	ScanSelector
+F6A6	27 09           	beq	LF6B1
+F6A8	BD FE 1B        	call	PortB_ScanNormal
+F6AB	96 57           	ldaA	Scan_B0
+F6AD	84 88           	andA	#%10001000
+F6AF	26 E0           	bne	LF691
+F6B1	0C              LF6B1	clc
+F6B2	39              	ret
+;
+F6B3	                Tbl_41_Handler:
+F6B3	BD F4 A2        	call	LF4A2
+F6B6	24 F9           	bcc	LF6B1
+F6B8	13 4B 01 04     	brclr	Flag4B, #%00000001, LF6C0
+F6BC	8A 08           	oraA	#%00001000
+F6BE	20 02           	jr	Tbl_12_13_31_32_51_52_53_Handler
+;
+F6C0	8A 80           LF6C0	oraA	#%10000000
+F6C2	                Tbl_12_13_31_32_51_52_53_Handler:
+F6C2	36              	pushA
+F6C3	96 5A           	ldaA	ScanSelector
+F6C5	81 4B           	cmpA	#$4B
+F6C7	32              	popA
+F6C8	27 C5           	beq	LF68F
+F6CA	7C 00 5A        	inc	>ScanSelector
+F6CD	97 57           	staA	Scan_B0
+F6CF	DC 45           	ldD	L0045
+F6D1	DD 58           	stD	Scan_W1
+F6D3	96 5A           	ldaA	ScanSelector
+F6D5	BD F2 8E        LF6D5	call	LF28E
+F6D8	BD FE 16        	call	PortB_ScanSpecial
+F6DB	4C              	incA
+F6DC	81 4C           	cmpA	#$4C
+F6DE	25 F5           	bcs	LF6D5
+F6E0	20 B8           	jr	LF69A
+;
+F6E2	                Tbl_42_Handler:
+F6E2	96 5A           	ldaA	ScanSelector
+F6E4	27 1F           	beq	LF705
+F6E6	86 4B           	ldaA	#$4B
+F6E8	7F 00 57        	clr	>Scan_B0
+F6EB	BD F2 8E        LF6EB	call	LF28E
+F6EE	BD FE 16        	call	PortB_ScanSpecial
+F6F1	91 5A           	cmpA	ScanSelector
+F6F3	27 03           	beq	LF6F8
+F6F5	4A              	decA
+F6F6	20 F3           	jr	LF6EB
+;
+F6F8	BD FE 1B        LF6F8	call	PortB_ScanNormal
+F6FB	7D 00 57        	tst	>Scan_B0
+F6FE	26 9A           	bne	LF69A
+F700	7A 00 5A        	dec	>ScanSelector
+F703	20 95           	jr	LF69A
+;
+F705	86 4C           LF705	ldaA	#$4C
+F707	7F 00 57        LF707	clr	>Scan_B0
+F70A	4A              	decA
+F70B	BD F2 8E        	call	LF28E
+F70E	BD FE 16        	call	PortB_ScanSpecial
+F711	4D              	tstA
+F712	26 F3           	bne	LF707
+F714	0C              	clc
+F715	39              	ret
+;
+;
+F716	                	db	$12, $4B, $08, $02, $0D, $39, $BD, $F2, $AB, $14
+F720	                	db	$4A, $40, $7F, $00, $5A
+;
+F725	BD F0 F9        LF725	call	SciParser
+F728	96 6B           	ldaA	L006B
+F72A	27 2C           	beq	LF758
+F72C	                ControlLoop_Top:
+F72C	7F 00 6B        	clr	>L006B
+F72F	81 42           	cmpA	#$42
+F731	26 14           	bne	LF747
+F733	15 4B 10        	bclr	Flag4B, #%00010000
+F736	7F 00 AD        	clr	>Value_00AD
+F739	7F 00 AE        	clr	>Value_00AE
+F73C	7F 00 AF        	clr	>L00AF
+F73F	15 4C 04        	bclr	L004C, #%00000100
+F742	BD F2 AB        	call	LF2AB
+F745	20 15           	jr	LF75C
+;
+F747	CE FE EB        LF747	ldX	#$FEEB
+F74A	BD F2 97        	call	LF297
+F74D	24 09           	bcc	LF758
+F74F	16              	tAB
+F750	BD F2 A6        	call	LF2A6
+F753	25 03           	bcs	LF758
+F755	BD F2 AB        	call	LF2AB
+F758	12 4A 40 C9     LF758	brset	Flag4A, #%01000000, LF725
+F75C	15 4A 40        LF75C	bclr	Flag4A, #%01000000
+F75F	15 4C 44        	bclr	L004C, #%01000100
+F762	0D              	sec
+F763	39              	ret
+;
+;
+F764	                	db	$15, $23, $7F, $DC, $16, $C3, $01, $A4, $DD, $16
+F76E	                	db	$13, $03, $40, $05, $15, $03, $08, $20, $08, $14
+F778	                	db	$03, $08, $DE, $4D, $08, $DF, $4D, $13, $03, $20
+F782	                	db	$05, $15, $03, $04, $20, $08, $14, $03, $04, $DE
+F78C	                	db	$4F, $08, $DF, $4F, $0E, $DE, $55, $09, $DF, $55
+F796	                	db	$26, $14, $CE, $0E, $10, $DF, $55, $DC, $4D, $DD
+F7A0	                	db	$51, $DC, $4F, $DD, $53, $CE, $00, $00, $DF, $4D
+F7AA	                	db	$DF, $4F
+;
+F7AC	                StirTach_EdgeCount:
+F7AC	96 08           	ldaA	PORTD
+F7AE	16              	tAB
+F7AF	98 9E           	xorA	PortDPrev
+F7B1	D7 9E           	staB	PortDPrev
+F7B3	84 04           	andA	#%00000100
+F7B5	27 03           	beq	LF7BA
+F7B7	7C 00 9C        	inc	>TachCount
+F7BA	D6 00           LF7BA	ldaB	PORTA
+F7BC	96 5B           	ldaA	L005B
+F7BE	26 16           	bne	LF7D6
+F7C0	C4 80           	andB	#%10000000
+F7C2	27 0A           	beq	LF7CE
+F7C4	86 05           	ldaA	#$05
+F7C6	97 5B           	staA	L005B
+F7C8	86 12           	ldaA	#$12
+F7CA	97 60           	staA	L0060
+F7CC	20 4A           	jr	LF818
+;
+F7CE	7A 00 5D        LF7CE	dec	>L005D
+F7D1	26 45           	bne	LF818
+F7D3	7E F8 56        	jmp	LF856
+;
+F7D6	C4 80           LF7D6	andB	#%10000000
+F7D8	27 06           	beq	LF7E0
+F7DA	96 5C           	ldaA	L005C
+F7DC	8A 01           	oraA	#%00000001
+F7DE	97 5C           	staA	L005C
+F7E0	7A 00 5B        LF7E0	dec	>L005B
+F7E3	26 74           	bne	LF859
+F7E5	96 5E           	ldaA	L005E
+F7E7	26 0E           	bne	LF7F7
+F7E9	86 06           	ldaA	#$06
+F7EB	97 5E           	staA	L005E
+F7ED	86 04           	ldaA	#$04
+F7EF	97 5F           	staA	L005F
+F7F1	86 0C           	ldaA	#$0C
+F7F3	97 5D           	staA	L005D
+F7F5	20 62           	jr	LF859
+;
+F7F7	7A 00 5F        LF7F7	dec	>L005F
+F7FA	26 51           	bne	LF84D
+F7FC	86 04           	ldaA	#$04
+F7FE	97 5F           	staA	L005F
+F800	86 0C           	ldaA	#$0C
+F802	97 5D           	staA	L005D
+F804	96 5C           	ldaA	L005C
+F806	D6 5E           	ldaB	L005E
+F808	C1 04           	cmpB	#$04
+F80A	25 0E           	bcs	LF81A
+F80C	84 07           	andA	#%00000111
+F80E	81 01           	cmpA	#$01
+F810	26 44           	bne	LF856
+F812	7F 00 5C        	clr	>L005C
+F815	7A 00 5E        	dec	>L005E
+F818	20 3F           LF818	jr	LF859
+;
+F81A	36              LF81A	pushA
+F81B	84 02           	andA	#%00000010
+F81D	32              	popA
+F81E	27 36           	beq	LF856
+F820	04              	lsrD
+F821	44              	lsrA
+F822	04              	lsrD
+F823	44              	lsrA
+F824	05              	lslD
+F825	05              	lslD
+F826	97 5C           	staA	L005C
+F828	7A 00 5E        	dec	>L005E
+F82B	26 24           	bne	LF851
+F82D	13 4B 40 25     	brclr	Flag4B, #%01000000, LF856
+F831	C6 0C           	ldaB	#$0C
+F833	CE FE B1        	ldX	#$FEB1
+F836	A1 00           LF836	cmpA	0, X
+F838	27 06           	beq	LF840
+F83A	09              	decX
+F83B	5A              	decB
+F83C	26 F8           	bne	LF836
+F83E	20 16           	jr	LF856
+;
+F840	CE FE 99        LF840	ldX	#$FE99
+F843	3A              	aBX
+F844	A6 00           	ldaA	0, X
+F846	97 6B           	staA	L006B
+F848	15 4B 40        	bclr	Flag4B, #%01000000
+F84B	20 09           	jr	LF856
+;
+F84D	86 08           LF84D	ldaA	#$08
+F84F	97 5B           	staA	L005B
+F851	78 00 5C        LF851	lsl	>L005C
+F854	20 03           	jr	LF859
+;
+F856	7F 00 5E        LF856	clr	>L005E
+F859	7A 00 71        LF859	dec	>L0071
+F85C	26 03           	bne	LF861
+F85E	14 03 01        	bset	PORTC, #%00000001
+F861	96 73           LF861	ldaA	L0073
+F863	27 08           	beq	LF86D
+F865	7A 00 73        	dec	>L0073
+F868	26 03           	bne	LF86D
+F86A	14 00 08        	bset	PORTA, #%00001000
+F86D	96 9B           LF86D	ldaA	L009B
+F86F	81 01           	cmpA	#$01
+F871	26 22           	bne	LF895
+F873	DE A0           	ldX	L00A0
+F875	09              	decX
+F876	DF A0           	stX	L00A0
+F878	26 1B           	bne	LF895
+F87A	CE 0D 2F        	ldX	#$0D2F
+F87D	DF A0           	stX	L00A0
+F87F	DC 98           	ldD	Value_0098
+F881	7D 00 9A        	tst	>L009A
+F884	2A 05           	bpl	LF88B
+F886	43              	comA
+F887	53              	comB
+F888	C3 00 01        	addD	#$0001
+F88B	D3 94           LF88B	addD	L0094
+F88D	DD 94           	stD	L0094
+F88F	96 93           	ldaA	L0093
+F891	99 9A           	adcA	L009A
+F893	97 93           	staA	L0093
+F895	7A 00 61        LF895	dec	>L0061
+F898	26 06           	bne	LF8A0
+F89A	86 08           	ldaA	#$08
+F89C	97 61           	staA	L0061
+F89E	20 0B           	jr	PortD_OutputLogic
+;
+F8A0	96 61           LF8A0	ldaA	L0061
+F8A2	81 05           	cmpA	#$05
+F8A4	27 7D           	beq	LF923
+F8A6	81 03           	cmpA	#$03
+F8A8	27 5F           	beq	LF909
+F8AA	3B              	reti
+;
+F8AB	                PortD_OutputLogic:
+F8AB	15 08 60        	bclr	PORTD, #%01100000
+F8AE	DC 64           	ldD	L0064
+F8B0	BD FE 59        	call	LFE59
+F8B3	14 08 40        	bset	PORTD, #%01000000
+F8B6	15 08 40        	bclr	PORTD, #%01000000
+F8B9	96 63           	ldaA	L0063
+F8BB	D6 62           	ldaB	L0062
+F8BD	44              	lsrA
+F8BE	5A              	decB
+F8BF	26 04           	bne	LF8C5
+F8C1	86 80           	ldaA	#$80
+F8C3	C6 05           	ldaB	#$05
+F8C5	97 63           LF8C5	staA	L0063
+F8C7	D7 62           	staB	L0062
+F8C9	CE 00 65        	ldX	#$0065
+F8CC	3A              	aBX
+F8CD	E6 00           	ldaB	0, X
+F8CF	CE FE B2        	ldX	#$FEB2
+F8D2	3A              	aBX
+F8D3	A6 00           	ldaA	0, X
+F8D5	D6 63           	ldaB	L0063
+F8D7	04              	lsrD
+F8D8	04              	lsrD
+F8D9	04              	lsrD
+F8DA	D7 64           	staB	L0064
+F8DC	97 65           	staA	L0065
+F8DE	D6 63           	ldaB	L0063
+F8E0	C4 E8           	andB	#%11101000
+F8E2	96 08           	ldaA	PORTD
+F8E4	84 17           	andA	#%00010111
+F8E6	1B              	aBA
+F8E7	97 08           	staA	PORTD
+F8E9	96 00           	ldaA	PORTA
+F8EB	84 07           	andA	#%00000111
+F8ED	CE 00 6B        	ldX	#$006B
+F8F0	D6 62           	ldaB	L0062
+F8F2	3A              	aBX
+F8F3	16              	tAB
+F8F4	E4 00           	andB	0, X
+F8F6	43              	comA
+F8F7	A7 00           	staA	0, X
+F8F9	5D              	tstB
+F8FA	27 0C           	beq	LF908
+F8FC	96 62           	ldaA	L0062
+F8FE	48              	lslA
+F8FF	48              	lslA
+F900	48              	lslA
+F901	48              	lslA
+F902	4C              LF902	incA
+F903	56              	rorB
+F904	24 FC           	bcc	LF902
+F906	97 6B           	staA	L006B
+F908	3B              LF908	reti
+;
+F909	15 08 40        LF909	bclr	PORTD, #%01000000
+F90C	14 08 20        	bset	PORTD, #%00100000
+F90F	DC 49           	ldD	Flag49
+F911	BD FE 59        	call	LFE59
+F914	15 08 20        	bclr	PORTD, #%00100000
+F917	4F              	clrA
+F918	5F              	clrB
+F919	BD FE 59        	call	LFE59
+F91C	14 08 40        	bset	PORTD, #%01000000
+F91F	15 08 40        	bclr	PORTD, #%01000000
+F922	3B              	reti
+;
+F923	7A 00 60        LF923	dec	>L0060
+F926	26 03           	bne	LF92B
+F928	14 4B 40        	bset	Flag4B, #%01000000
+F92B	7A 00 C1        LF92B	dec	>L00C1
+F92E	26 03           	bne	LF933
+F930	7F 00 B4        	clr	>SerialArgCount
+F933	96 AB           LF933	ldaA	L00AB
+F935	27 03           	beq	LF93A
+F937	7A 00 AB        	dec	>L00AB
+F93A	12 4C 20 09     LF93A	brset	L004C, #%00100000, LF947
+F93E	12 4C 10 05     	brset	L004C, #%00010000, LF947
+F942	15 49 08        	bclr	Flag49, #%00001000
+F945	20 03           	jr	LF94A
+;
+F947	14 49 08        LF947	bset	Flag49, #%00001000
+F94A	96 76           LF94A	ldaA	L0076
+F94C	27 08           	beq	LF956
+F94E	7A 00 76        	dec	>L0076
+F951	26 03           	bne	LF956
+F953	15 4C 20        	bclr	L004C, #%00100000
+F956	13 4C 08 3E     LF956	brclr	L004C, #%00001000, LF998
+F95A	7A 00 77        	dec	>L0077
+F95D	26 39           	bne	LF998
+F95F	86 03           	ldaA	#$03
+F961	97 77           	staA	L0077
+F963	7A 00 78        	dec	>L0078
+F966	D6 78           	ldaB	L0078
+F968	56              	rorB
+F969	25 05           	bcs	LF970
+F96B	15 4C 10        	bclr	L004C, #%00010000
+F96E	20 03           	jr	LF973
+;
+F970	14 4C 10        LF970	bset	L004C, #%00010000
+F973	7D 00 78        LF973	tst	>L0078
+F976	26 20           	bne	LF998
+F978	86 06           	ldaA	#$06
+F97A	97 78           	staA	L0078
+F97C	86 0F           	ldaA	#$0F
+F97E	97 77           	staA	L0077
+F980	7A 00 79        	dec	>L0079
+F983	26 05           	bne	LF98A
+F985	15 4C 08        	bclr	L004C, #%00001000
+F988	20 0E           	jr	LF998
+;
+F98A	96 79           LF98A	ldaA	L0079
+F98C	81 06           	cmpA	#$06
+F98E	27 04           	beq	LF994
+F990	81 03           	cmpA	#$03
+F992	26 04           	bne	LF998
+F994	86 2D           LF994	ldaA	#$2D
+F996	97 77           	staA	L0077
+F998	7A 00 A2        LF998	dec	>StirTickDiv
+F99B	27 01           	beq	StirSpeed_Delta
+F99D	3B              	reti
+;
+F99E	                StirSpeed_Delta:
+F99E	86 1E           	ldaA	#$1E
+F9A0	97 A2           	staA	StirTickDiv
+F9A2	96 9C           	ldaA	TachCount
+F9A4	16              	tAB
+F9A5	90 9D           	subA	TachCountPrev
+F9A7	D7 9D           	staB	TachCountPrev
+F9A9	97 B3           	staA	StirMeasured
+F9AB	D6 B2           	ldaB	StirTarget
+F9AD	26 07           	bne	LF9B6
+F9AF	CC FF FF        	ldD	#$FFFF
+F9B2	DD 74           	stD	StirDriveWord
+F9B4	20 5E           	jr	ControlLoop_Exit
+;
+F9B6	16              LF9B6	tAB
+F9B7	4F              	clrA
+F9B8	D0 B2           	subB	StirTarget
+F9BA	82 00           	sbcA	#$00
+F9BC	47              	asrA
+F9BD	56              	rorB
+F9BE	DB 9F           	addB	StirTrim
+F9C0	89 00           	adcA	#$00
+F9C2	27 07           	beq	LF9CB
+F9C4	2B 04           	bmi	LF9CA
+F9C6	C6 FF           	ldaB	#$FF
+F9C8	20 01           	jr	LF9CB
+;
+F9CA	5F              LF9CA	clrB
+F9CB	13 4B 04 0E     LF9CB	brclr	Flag4B, #%00000100, LF9DD
+F9CF	C1 50           	cmpB	#$50
+F9D1	24 02           	bcc	LF9D5
+F9D3	C6 50           	ldaB	#$50
+F9D5	C1 E3           LF9D5	cmpB	#$E3
+F9D7	25 10           	bcs	LF9E9
+F9D9	C6 E3           	ldaB	#$E3
+F9DB	20 0C           	jr	LF9E9
+;
+F9DD	C1 64           LF9DD	cmpB	#$64
+F9DF	24 02           	bcc	LF9E3
+F9E1	C6 64           	ldaB	#$64
+F9E3	C1 FF           LF9E3	cmpB	#$FF
+F9E5	25 02           	bcs	LF9E9
+F9E7	C6 FF           	ldaB	#$FF
+F9E9	4F              LF9E9	clrA
+F9EA	05              	lslD
+F9EB	05              	lslD
+F9EC	05              	lslD
+F9ED	05              	lslD
+F9EE	05              	lslD
+F9EF	DD 74           	stD	StirDriveWord
+F9F1	7A 00 A9        	dec	>StirAdjustDiv
+F9F4	26 1E           	bne	ControlLoop_Exit
+F9F6	86 04           	ldaA	#$04
+F9F8	97 A9           	staA	StirAdjustDiv
+F9FA	96 B2           	ldaA	StirTarget
+F9FC	91 B3           	cmpA	StirMeasured
+F9FE	27 14           	beq	ControlLoop_Exit
+FA00	25 09           	bcs	LFA0B
+FA02	96 9F           	ldaA	StirTrim
+FA04	27 0E           	beq	ControlLoop_Exit
+FA06	7A 00 9F        	dec	>StirTrim
+FA09	20 09           	jr	ControlLoop_Exit
+;
+FA0B	96 9F           LFA0B	ldaA	StirTrim
+FA0D	81 FF           	cmpA	#$FF
+FA0F	27 03           	beq	ControlLoop_Exit
+FA11	7C 00 9F        	inc	>StirTrim
+FA14	                ControlLoop_Exit:
+FA14	7A 00 A3        	dec	>Value_A3
+FA17	26 4A           	bne	LFA63
+FA19	86 0A           	ldaA	#$0A
+FA1B	97 A3           	staA	Value_A3
+FA1D	13 4B 10 42     	brclr	Flag4B, #%00010000, LFA63
+FA21	96 AF           	ldaA	L00AF
+FA23	8B 99           	addA	#$99
+FA25	19              	daA
+FA26	97 AF           	staA	L00AF
+FA28	25 18           	bcs	LFA42
+FA2A	86 59           	ldaA	#$59
+FA2C	97 AF           	staA	L00AF
+FA2E	96 AE           	ldaA	Value_00AE
+FA30	8B 99           	addA	#$99
+FA32	19              	daA
+FA33	97 AE           	staA	Value_00AE
+FA35	25 0B           	bcs	LFA42
+FA37	86 59           	ldaA	#$59
+FA39	97 AE           	staA	Value_00AE
+FA3B	96 AD           	ldaA	Value_00AD
+FA3D	8B 99           	addA	#$99
+FA3F	19              	daA
+FA40	97 AD           	staA	Value_00AD
+FA42	96 AF           LFA42	ldaA	L00AF
+FA44	9A AE           	oraA	Value_00AE
+FA46	9A AD           	oraA	Value_00AD
+FA48	26 19           	bne	LFA63
+FA4A	15 4B 10        	bclr	Flag4B, #%00010000
+FA4D	12 4C 04 0F     	brset	L004C, #%00000100, LFA60
+FA51	BD F2 B3        	call	Cmd_G_or_p
+FA54	13 4A 10 0B     	brclr	Flag4A, #%00010000, LFA63
+FA58	BD F2 C3        	call	Cmd_32
+FA5B	BD F3 10        	call	LF310
+FA5E	20 03           	jr	LFA63
+;
+FA60	15 4C 04        LFA60	bclr	L004C, #%00000100
+FA63	7A 00 A5        LFA63	dec	>L00A5
+FA66	27 03           	beq	LFA6B
+FA68	7E FB E6        	jmp	LFBE6
+;
+FA6B	86 0A           LFA6B	ldaA	#$0A
+FA6D	97 A5           	staA	L00A5
+FA6F	DC 51           	ldD	L0051
+FA71	BD FD 95        	call	LFD95
+FA74	27 22           	beq	LFA98
+FA76	DE 7F           	ldX	Value_007F
+FA78	26 22           	bne	Write_007F
+FA7A	37              	pushB
+FA7B	36              	pushA
+FA7C	93 83           	subD	L0083
+FA7E	2A 05           	bpl	LFA85
+FA80	43              	comA
+FA81	53              	comB
+FA82	C3 00 01        	addD	#$0001
+FA85	38              LFA85	popX
+FA86	DF 83           	stX	L0083
+FA88	1A 83 00 5A     	cmpD	#$005A
+FA8C	24 10           	bcc	LFA9E
+FA8E	86 01           	ldaA	#$01
+FA90	97 A7           	staA	L00A7
+FA92	DC 83           	ldD	L0083
+FA94	DD 85           	stD	L0085
+FA96	20 04           	jr	Write_007F
+;
+FA98	DD 83           LFA98	stD	L0083
+FA9A	DD 85           	stD	L0085
+FA9C	                Write_007F:
+FA9C	DD 7F           	stD	Value_007F
+FA9E	DC 53           LFA9E	ldD	L0053
+FAA0	BD FD 95        	call	LFD95
+FAA3	27 22           	beq	LFAC7
+FAA5	DE 7D           	ldX	Value_007D
+FAA7	26 22           	bne	Write_007D
+FAA9	37              	pushB
+FAAA	36              	pushA
+FAAB	93 81           	subD	L0081
+FAAD	2A 05           	bpl	LFAB4
+FAAF	43              	comA
+FAB0	53              	comB
+FAB1	C3 00 01        	addD	#$0001
+FAB4	38              LFAB4	popX
+FAB5	DF 81           	stX	L0081
+FAB7	1A 83 00 5A     	cmpD	#$005A
+FABB	24 10           	bcc	LFACD
+FABD	86 01           	ldaA	#$01
+FABF	97 A8           	staA	L00A8
+FAC1	DC 81           	ldD	L0081
+FAC3	DD 87           	stD	L0087
+FAC5	20 04           	jr	Write_007D
+;
+FAC7	DD 81           LFAC7	stD	L0081
+FAC9	DD 87           	stD	L0087
+FACB	                Write_007D:
+FACB	DD 7D           	stD	Value_007D
+FACD	13 B1 18 0A     LFACD	brclr	Status_B1, #%00011000, LFADB
+FAD1	DC 7D           	ldD	Value_007D
+FAD3	27 06           	beq	LFADB
+FAD5	1A 83 B1 8A     	cmpD	#$B18A
+FAD9	25 03           	bcs	LFADE
+FADB	7E FB 58        LFADB	jmp	LFB58
+;
+FADE	DC 7D           LFADE	ldD	Value_007D
+FAE0	12 B1 10 02     	brset	Status_B1, #%00010000, LFAE6
+FAE4	DC 7F           	ldD	Value_007F
+FAE6	27 70           LFAE6	beq	LFB58
+FAE8	93 93           	subD	L0093
+FAEA	46              	rorA
+FAEB	56              	rorB
+FAEC	43              	comA
+FAED	53              	comB
+FAEE	C3 00 01        	addD	#$0001
+FAF1	36              	pushA
+FAF2	13 B1 10 06     	brclr	Status_B1, #%00010000, LFAFC
+FAF6	47              	asrA
+FAF7	56              	rorB
+FAF8	47              	asrA
+FAF9	56              	rorB
+FAFA	20 02           	jr	LFAFE
+;
+FAFC	93 8D           LFAFC	subD	L008D
+FAFE	93 8F           LFAFE	subD	L008F
+FB00	36              	pushA
+FB01	96 9B           	ldaA	L009B
+FB03	81 01           	cmpA	#$01
+FB05	32              	popA
+FB06	26 22           	bne	LFB2A
+FB08	37              	pushB
+FB09	36              	pushA
+FB0A	30              	tSX
+FB0B	DC 98           	ldD	Value_0098
+FB0D	44              	lsrA
+FB0E	56              	rorB
+FB0F	44              	lsrA
+FB10	56              	rorB
+FB11	13 B1 10 06     	brclr	Status_B1, #%00010000, LFB1B
+FB15	44              	lsrA
+FB16	56              	rorB
+FB17	44              	lsrA
+FB18	56              	rorB
+FB19	44              	lsrA
+FB1A	56              	rorB
+FB1B	7D 00 9A        LFB1B	tst	>L009A
+FB1E	2A 05           	bpl	LFB25
+FB20	43              	comA
+FB21	53              	comB
+FB22	C3 00 01        	addD	#$0001
+FB25	EB 01           LFB25	addB	1, X
+FB27	A9 00           	adcA	0, X
+FB29	38              	popX
+FB2A	47              LFB2A	asrA
+FB2B	56              	rorB
+FB2C	47              	asrA
+FB2D	56              	rorB
+FB2E	DB 7B           	addB	L007B
+FB30	89 00           	adcA	#$00
+FB32	4D              	tstA
+FB33	2B 22           	bmi	LFB57
+FB35	26 19           	bne	LFB50
+FB37	5D              	tstB
+FB38	2B 16           	bmi	LFB50
+FB3A	D7 72           	staB	L0072
+FB3C	96 9B           	ldaA	L009B
+FB3E	81 01           	cmpA	#$01
+FB40	27 1B           	beq	LFB5D
+FB42	DC 8F           	ldD	L008F
+FB44	26 0E           	bne	LFB54
+FB46	12 B1 10 13     	brset	Status_B1, #%00010000, LFB5D
+FB4A	DC 8D           	ldD	L008D
+FB4C	26 06           	bne	LFB54
+FB4E	20 0D           	jr	LFB5D
+;
+FB50	86 80           LFB50	ldaA	#$80
+FB52	97 72           	staA	L0072
+FB54	32              LFB54	popA
+FB55	20 39           	jr	LFB90
+;
+FB57	32              LFB57	popA
+FB58	7F 00 72        LFB58	clr	>L0072
+FB5B	20 33           	jr	LFB90
+;
+FB5D	32              LFB5D	popA
+FB5E	4D              	tstA
+FB5F	2B 05           	bmi	LFB66
+FB61	7C 00 7C        	inc	>L007C
+FB64	20 03           	jr	LFB69
+;
+FB66	7A 00 7C        LFB66	dec	>L007C
+FB69	7A 00 A6        LFB69	dec	>L00A6
+FB6C	26 22           	bne	LFB90
+FB6E	86 64           	ldaA	#$64
+FB70	97 A6           	staA	L00A6
+FB72	96 7C           	ldaA	L007C
+FB74	7F 00 7C        	clr	>L007C
+FB77	4D              	tstA
+FB78	27 16           	beq	LFB90
+FB7A	2A 09           	bpl	LFB85
+FB7C	96 7B           	ldaA	L007B
+FB7E	27 10           	beq	LFB90
+FB80	7A 00 7B        	dec	>L007B
+FB83	20 0B           	jr	LFB90
+;
+FB85	96 7B           LFB85	ldaA	L007B
+FB87	81 80           	cmpA	#$80
+FB89	27 05           	beq	LFB90
+FB8B	7C 00 7B        	inc	>L007B
+FB8E	20 00           	jr	LFB90
+;
+FB90	7A 00 A7        LFB90	dec	>L00A7
+FB93	26 2A           	bne	LFBBF
+FB95	86 5A           	ldaA	#$5A
+FB97	97 A7           	staA	L00A7
+FB99	DC 7F           	ldD	Value_007F
+FB9B	93 85           	subD	L0085
+FB9D	DD 89           	stD	L0089
+FB9F	2B 0A           	bmi	LFBAB
+FBA1	83 00 1E        	subD	#$001E
+FBA4	2B 0F           	bmi	LFBB5
+FBA6	C3 00 1E        	addD	#$001E
+FBA9	20 0D           	jr	LFBB8
+;
+FBAB	C3 00 1E        LFBAB	addD	#$001E
+FBAE	2A 05           	bpl	LFBB5
+FBB0	83 00 1E        	subD	#$001E
+FBB3	20 03           	jr	LFBB8
+;
+FBB5	CC 00 00        LFBB5	ldD	#$0000
+FBB8	05              LFBB8	lslD
+FBB9	DD 8D           	stD	L008D
+FBBB	DC 7F           	ldD	Value_007F
+FBBD	DD 85           	stD	L0085
+FBBF	7A 00 A8        LFBBF	dec	>L00A8
+FBC2	26 22           	bne	LFBE6
+FBC4	86 0A           	ldaA	#$0A
+FBC6	97 A8           	staA	L00A8
+FBC8	DC 7D           	ldD	Value_007D
+FBCA	93 87           	subD	L0087
+FBCC	DD 8B           	stD	L008B
+FBCE	2B 07           	bmi	LFBD7
+FBD0	83 00 32        	subD	#$0032
+FBD3	2B 07           	bmi	LFBDC
+FBD5	20 08           	jr	LFBDF
+;
+FBD7	C3 00 32        LFBD7	addD	#$0032
+FBDA	2B 03           	bmi	LFBDF
+FBDC	CC 00 00        LFBDC	ldD	#$0000
+FBDF	05              LFBDF	lslD
+FBE0	DD 8F           	stD	L008F
+FBE2	DC 7D           	ldD	Value_007D
+FBE4	DD 87           	stD	L0087
+FBE6	7A 00 AA        LFBE6	dec	>Value_AA
+FBE9	26 27           	bne	LFC12
+FBEB	86 0E           	ldaA	#$0E
+FBED	97 AA           	staA	Value_AA
+FBEF	96 4B           	ldaA	Flag4B
+FBF1	88 80           	xorA	#%10000000
+FBF3	97 4B           	staA	Flag4B
+FBF5	84 80           	andA	#%10000000
+FBF7	27 16           	beq	LFC0F
+FBF9	86 06           	ldaA	#$06
+FBFB	97 AA           	staA	Value_AA
+FBFD	DC 7D           	ldD	Value_007D
+FBFF	C3 00 00        	addD	#$0000
+FC02	27 06           	beq	LFC0A
+FC04	1A 83 34 BC     	cmpD	#$34BC
+FC08	25 08           	bcs	LFC12
+FC0A	14 49 01        LFC0A	bset	Flag49, #%00000001
+FC0D	20 03           	jr	LFC12
+;
+FC0F	15 49 01        LFC0F	bclr	Flag49, #%00000001
+FC12	13 4B 80 18     LFC12	brclr	Flag4B, #%10000000, LFC2E
+FC16	12 B1 10 0C     	brset	Status_B1, #%00010000, LFC26
+FC1A	13 B1 08 10     	brclr	Status_B1, #%00001000, LFC2E
+FC1E	15 49 06        	bclr	Flag49, #%00000110
+FC21	14 49 04        	bset	Flag49, #%00000100
+FC24	20 0B           	jr	LFC31
+;
+FC26	15 49 06        LFC26	bclr	Flag49, #%00000110
+FC29	14 49 02        	bset	Flag49, #%00000010
+FC2C	20 03           	jr	LFC31
+;
+FC2E	15 49 06        LFC2E	bclr	Flag49, #%00000110
+FC31	7A 00 A4        LFC31	dec	>ChangeFlag_A4
+FC34	26 1B           	bne	LFC51
+FC36	86 0A           	ldaA	#$0A
+FC38	97 A4           	staA	ChangeFlag_A4
+FC3A	96 B0           	ldaA	L00B0
+FC3C	27 13           	beq	LFC51
+FC3E	15 49 C0        	bclr	Flag49, #%11000000
+FC41	15 4A 0F        	bclr	Flag4A, #%00001111
+FC44	96 B0           	ldaA	L00B0
+FC46	CE FF B0        	ldX	#$FFB0
+FC49	BD F2 97        	call	LF297
+FC4C	24 03           	bcc	LFC51
+FC4E	BD F2 A6        	call	LF2A6
+FC51	3B              LFC51	reti
+;
+FC52	                Fmt_51:
+FC52	14 4A 01        	bset	Flag4A, #%00000001
+FC55	12 49 02 0F     	brset	Flag49, #%00000010, LFC68
+FC59	DC 7D           	ldD	Value_007D
+FC5B	20 0D           	jr	LFC6A
+;
+FC5D	                Fmt_52:
+FC5D	14 4A 02        	bset	Flag4A, #%00000010
+FC60	12 49 04 04     	brset	Flag49, #%00000100, LFC68
+FC64	DC 7F           	ldD	Value_007F
+FC66	20 02           	jr	LFC6A
+;
+FC68	DC 91           LFC68	ldD	Value_0091
+FC6A	36              LFC6A	pushA
+FC6B	13 B1 18 04     	brclr	Status_B1, #%00011000, LFC73
+FC6F	96 AA           	ldaA	Value_AA
+FC71	97 A4           	staA	ChangeFlag_A4
+FC73	32              LFC73	popA
+FC74	                Fmt_Common:
+FC74	C3 00 00        	addD	#$0000
+FC77	26 0F           	bne	LFC88
+FC79	86 11           	ldaA	#$11
+FC7B	97 67           	staA	Reply_67
+FC7D	97 68           	staA	Reply_68
+FC7F	97 69           	staA	Reply_69
+FC81	97 6A           	staA	Reply_6A
+FC83	86 0B           	ldaA	#$0B
+FC85	97 66           	staA	Reply_66
+FC87	39              	ret
+;
+FC88	BD FD B1        LFC88	call	Fmt_Helper1
+FC8B	BD FD C9        	call	Fmt_Helper2
+FC8E	BD FC FC        	call	Fmt_PostProcess
+FC91	96 40           	ldaA	Fmt_40
+FC93	97 66           	staA	Reply_66
+FC95	96 42           	ldaA	Fmt_Nib2
+FC97	97 67           	staA	Reply_67
+FC99	96 43           	ldaA	Fmt_Nib3
+FC9B	97 68           	staA	Reply_68
+FC9D	96 44           	ldaA	Fmt_Nib4
+FC9F	97 69           	staA	Reply_69
+FCA1	86 0F           	ldaA	#$0F
+FCA3	12 AC 01 02     	brset	PortBShadow_or_Flags, #%00000001, LFCA9
+FCA7	86 0C           	ldaA	#$0C
+FCA9	97 6A           LFCA9	staA	Reply_6A
+FCAB	39              	ret
+;
+FCAC	                Fmt_11:
+FCAC	14 49 80        	bset	Flag49, #%10000000
+FCAF	DC 98           	ldD	Value_0098
+FCB1	                Fmt_B3_Alt:
+FCB1	C3 00 00        	addD	#$0000
+FCB4	27 05           	beq	LFCBB
+FCB6	BD FD 4E        	call	Fmt_0098_Helper
+FCB9	20 39           	jr	LFCF4
+;
+FCBB	86 0B           LFCBB	ldaA	#$0B
+FCBD	97 67           	staA	Reply_67
+FCBF	86 00           	ldaA	#$00
+FCC1	97 68           	staA	Reply_68
+FCC3	86 0F           	ldaA	#$0F
+FCC5	97 69           	staA	Reply_69
+FCC7	97 6A           	staA	Reply_6A
+FCC9	86 0B           	ldaA	#$0B
+FCCB	97 66           	staA	Reply_66
+FCCD	39              	ret
+;
+FCCE	                Fmt_13:
+FCCE	14 4A 08        	bset	Flag4A, #%00001000
+FCD1	DC AD           	ldD	Value_00AD
+FCD3	20 05           	jr	LFCDA
+;
+FCD5	                Fmt_12:
+FCD5	14 49 40        	bset	Flag49, #%01000000
+FCD8	DC AE           	ldD	Value_00AE
+FCDA	36              LFCDA	pushA
+FCDB	96 A3           	ldaA	Value_A3
+FCDD	97 A4           	staA	ChangeFlag_A4
+FCDF	32              	popA
+FCE0	                Fmt_93_92_1B_1A:
+FCE0	BD FD 15        	call	SplitWordToNibbles
+FCE3	86 0E           	ldaA	#$0E
+FCE5	97 40           	staA	Fmt_40
+FCE7	BD FD 2B        	call	CopyFmt40To66
+FCEA	39              	ret
+;
+FCEB	                Fmt_53:
+FCEB	14 4A 04        	bset	Flag4A, #%00000100
+FCEE	D6 B3           	ldaB	StirMeasured
+FCF0	4F              	clrA
+FCF1	                Fmt_D3_B3:
+FCF1	BD FD 74        	call	Fmt_ByteToWord
+FCF4	BD FD C9        LFCF4	call	Fmt_Helper2
+FCF7	BD FC FC        	call	Fmt_PostProcess
+FCFA	20 2F           	jr	CopyFmt40To66
+;
+FCFC	                Fmt_PostProcess:
+FCFC	BD FD 15        	call	SplitWordToNibbles
+FCFF	86 0B           	ldaA	#$0B
+FD01	97 40           	staA	Fmt_40
+FD03	CE 00 41        	ldX	#$0041
+FD06	C6 03           	ldaB	#$03
+FD08	A6 00           LFD08	ldaA	0, X
+FD0A	26 08           	bne	LFD14
+FD0C	86 0B           	ldaA	#$0B
+FD0E	A7 00           	staA	0, X
+FD10	08              	incX
+FD11	5A              	decB
+FD12	26 F4           	bne	LFD08
+FD14	39              LFD14	ret
+;
+FD15	                SplitWordToNibbles:
+FD15	CE 00 41        	ldX	#$0041
+FD18	BD FD 1C        	call	LFD1C
+FD1B	17              	tBA
+FD1C	36              LFD1C:	pushA
+FD1D	44              	lsrA
+FD1E	44              	lsrA
+FD1F	44              	lsrA
+FD20	44              	lsrA
+FD21	A7 00           	staA	0, X
+FD23	08              	incX
+FD24	32              	popA
+FD25	84 0F           	andA	#%00001111
+FD27	A7 00           	staA	0, X
+FD29	08              	incX
+FD2A	39              	ret
+;
+FD2B	                CopyFmt40To66:
+FD2B	96 40           	ldaA	Fmt_40
+FD2D	97 66           	staA	Reply_66
+FD2F	96 41           LFD2F:	ldaA	Fmt_Nib1
+FD31	97 67           	staA	Reply_67
+FD33	96 42           	ldaA	Fmt_Nib2
+FD35	97 68           	staA	Reply_68
+FD37	96 43           	ldaA	Fmt_Nib3
+FD39	97 69           	staA	Reply_69
+FD3B	96 44           	ldaA	Fmt_Nib4
+FD3D	97 6A           	staA	Reply_6A
+FD3F	39              	ret
+;
+FD40	12 AC 01 05     LFD40:	brset	PortBShadow_or_Flags, #%00000001, LFD49
+FD44	CE 00 09        LFD44:	ldX	#$0009
+FD47	20 2E           	jr	LFD77
+;
+FD49	CE 00 05        LFD49:	ldX	#$0005
+FD4C	20 29           	jr	LFD77
+;
+FD4E	                Fmt_0098_Helper:
+FD4E	12 AC 01 07     	brset	PortBShadow_or_Flags, #%00000001, LFD59
+FD52	CE 00 09        LFD52:	ldX	#$0009
+FD55	BD FD FC        	call	LFDFC
+FD58	39              	ret
+;
+FD59	CE 00 05        LFD59:	ldX	#$0005
+FD5C	BD FD FC        	call	LFDFC
+FD5F	39              	ret
+;
+FD60	12 AC 01 08     LFD60:	brset	PortBShadow_or_Flags, #%00000001, LFD6C
+FD64	C3 00 64        LFD64:	addD	#$0064
+FD67	CE 00 5A        	ldX	#$005A
+FD6A	20 0B           	jr	LFD77
+;
+FD6C	C3 00 94        LFD6C:	addD	#$0094
+FD6F	CE 00 32        	ldX	#$0032
+FD72	20 03           	jr	LFD77
+;
+FD74	                Fmt_ByteToWord:
+FD74	CE 00 0A        	ldX	#$000A
+FD77	37              LFD77	pushB
+FD78	36              	pushA
+FD79	3C              	pushX
+FD7A	3C              	pushX
+FD7B	30              	tSX
+FD7C	E6 03           	ldaB	3, X
+FD7E	A6 05           	ldaA	5, X
+FD80	3D              	mul
+FD81	E7 01           	staB	1, X
+FD83	A7 00           	staA	0, X
+FD85	E6 03           	ldaB	3, X
+FD87	A6 04           	ldaA	4, X
+FD89	3D              	mul
+FD8A	EB 00           	addB	0, X
+FD8C	E7 00           	staB	0, X
+FD8E	89 FF           	adcA	#$FF
+FD90	32              	popA
+FD91	33              	popB
+FD92	38              	popX
+FD93	38              	popX
+FD94	39              	ret
+;
+FD95	C3 00 00        LFD95:	addD	#$0000
+FD98	27 06           	beq	LFDA0
+FD9A	1A 83 0E 10     	cmpD	#$0E10
+FD9E	26 04           	bne	LFDA4
+FDA0	CC 00 00        LFDA0	ldD	#$0000
+FDA3	39              	ret
+;
+FDA4	05              LFDA4	lslD
+FDA5	05              	lslD
+FDA6	05              	lslD
+FDA7	C3 47 64        	addD	#$4764
+FDAA	BD FE 00        	call	LFE00
+FDAD	83 38 16        	subD	#$3816
+FDB0	39              	ret
+;
+FDB1	                Fmt_Helper1:
+FDB1	12 AC 01 0A     	brset	PortBShadow_or_Flags, #%00000001, LFDBF
+FDB5	CE 00 5A        LFDB5:	ldX	#$005A
+FDB8	BD FD FC        	call	LFDFC
+FDBB	83 00 64        	subD	#$0064
+FDBE	39              	ret
+;
+FDBF	CE 00 32        LFDBF:	ldX	#$0032
+FDC2	BD FD FC        	call	LFDFC
+FDC5	83 00 94        	subD	#$0094
+FDC8	39              	ret
+;
+FDC9	                Fmt_Helper2:
+FDC9	37              	pushB
+FDCA	36              	pushA
+FDCB	CE 00 00        	ldX	#$0000
+FDCE	3C              	pushX
+FDCF	86 10           	ldaA	#$10
+FDD1	36              	pushA
+FDD2	30              	tSX
+FDD3	68 04           LFDD3	lsl	4, X
+FDD5	69 03           	rol	3, X
+FDD7	A6 02           	ldaA	2, X
+FDD9	A9 02           	adcA	2, X
+FDDB	19              	daA
+FDDC	A7 02           	staA	2, X
+FDDE	A6 01           	ldaA	1, X
+FDE0	A9 01           	adcA	1, X
+FDE2	19              	daA
+FDE3	A7 01           	staA	1, X
+FDE5	6A 00           	dec	0, X
+FDE7	26 EA           	bne	LFDD3
+FDE9	32              	popA
+FDEA	32              	popA
+FDEB	33              	popB
+FDEC	38              	popX
+FDED	39              	ret
+;
+FDEE	C6 09           LFDEE:	ldaB	#$09
+FDF0	CE FE A3        	ldX	#$FEA3
+FDF3	A1 00           LFDF3	cmpA	0, X
+FDF5	27 04           	beq	LFDFB
+FDF7	09              	decX
+FDF8	5A              	decB
+FDF9	26 F8           	bne	LFDF3
+FDFB	39              LFDFB	ret
+;
+FDFC	3C              LFDFC:	pushX
+FDFD	02              	idiv
+FDFE	20 06           	jr	LFE06
+;
+FE00	8F              LFE00:	xgDX
+FE01	3C              	pushX
+FE02	CC 41 8B        	ldD	#$418B
+FE05	03              	fdiv
+FE06	18 30           LFE06	tSY
+FE08	58              	lslB
+FE09	49              	rolA
+FE0A	25 05           	bcs	LFE11
+FE0C	CD A3 00        	cmpD	0, Y
+FE0F	25 01           	bcs	LFE12
+FE11	08              LFE11	incX
+FE12	8F              LFE12	xgDX
+FE13	18 38           	popY
+FE15	39              	ret
+;
+FE16	                PortB_ScanSpecial:	; push scan selector + data through front-panel scan path
+FE16	14 4B 02        	bset	Flag4B, #%00000010
+FE19	20 03           	jr	LFE1E
+;
+FE1B	                PortB_ScanNormal:	; same scan path, normal (non-special) flag state
+FE1B	15 4B 02        	bclr	Flag4B, #%00000010
+FE1E	36              LFE1E	pushA
+FE1F	16              	tAB
+FE20	48              	lslA
+FE21	1B              	aBA
+FE22	CE 00 57        	ldX	#$0057
+FE25	97 04           LFE25	staA	PORTB
+FE27	14 00 20        	bset	PORTA, #%00100000
+FE2A	15 00 20        	bclr	PORTA, #%00100000
+FE2D	36              	pushA
+FE2E	7F 00 06        	clr	>DDRB
+FE31	15 03 02        	bclr	PORTC, #%00000010
+FE34	96 04           	ldaA	PORTB
+FE36	14 03 02        	bset	PORTC, #%00000010
+FE39	C6 FF           	ldaB	#$FF
+FE3B	D7 06           	staB	DDRB
+FE3D	13 4B 02 0C     	brclr	Flag4B, #%00000010, LFE4D
+FE41	36              	pushA
+FE42	A6 00           	ldaA	0, X
+FE44	97 04           	staA	PORTB
+FE46	15 03 80        	bclr	PORTC, #%10000000
+FE49	14 03 80        	bset	PORTC, #%10000000
+FE4C	32              	popA
+FE4D	A7 00           LFE4D	staA	0, X
+FE4F	32              	popA
+FE50	4C              	incA
+FE51	08              	incX
+FE52	8C 00 5A        	cmpX	#$005A
+FE55	26 CE           	bne	LFE25
+FE57	32              	popA
+FE58	39              	ret
+;
+FE59	14 28 40        LFE59:	bset	L0028, #%01000000
+FE5C	D7 2A           	staB	L002A
+FE5E	13 29 80 FC     LFE5E	brclr	L0029, #%10000000, LFE5E
+FE62	97 2A           	staA	L002A
+FE64	13 29 80 FC     LFE64	brclr	L0029, #%10000000, LFE64
+FE68	15 28 40        	bclr	L0028, #%01000000
+FE6B	39              	ret
+;
+;
+FE6C	                Table_FE6C:	; actually the IRQ ISR body in the recovered ROM image
+FE6C	                	db	$DC, $0E, $D3, $74, $DD, $18, $15, $23, $BF, $14
+FE76	                	db	$22, $40, $0E, $7A, $00, $7A, $96, $7A, $44, $91
+FE80	                	db	$72, $24, $07, $15, $03, $01, $86, $03, $97, $71
+FE8A	                	db	$14, $4B, $20, $3B, $15, $22, $40, $15, $00, $08
+FE94	                	db	$0E, $86, $03, $97, $73, $3B, $31, $51, $52, $53
+FE9E	                	db	$13, $12, $11, $43, $33, $32, $41, $42, $0A, $0C
+FEA8	                	db	$0E, $1C, $04, $06, $14, $00, $02, $10, $18, $08
+FEB2	                	db	$5F, $03, $6E, $67, $33, $75, $7D, $07, $7F, $77
+FEBC	                	db	$30, $00, $5C, $49, $28, $3C, $08, $20, $93, $F3
+FEC6	                	db	$1A, $92, $F3, $27, $D3, $F3, $11, $D2, $F2, $DE
+FED0	                	db	$D1, $F2, $E9, $91, $F3, $42, $B3, $F3, $42, $5A
+FEDA	                	db	$F2, $DB, $59, $F2, $E6, $1B
+FEE0	                TableBlock_1:
+FEE0	                	db	$F3, $17, $1A, $F3, $24, $11, $F5, $A4, $42, $F7
+FEEA	                	db	$16, $51, $F5, $A8, $52, $F5, $A8, $53, $F5, $A8
+FEF4	                	db	$13, $F5, $A8, $12, $F5, $A8, $43, $F3, $5A, $31
+FEFE	                	db	$F3, $10
+FF00	                Table_Immediate_1:
+FF00	                	db	$32, $F2, $C3, $33, $F3, $50, $41, $F4, $7C, $00
+FF0A	                	db	$69, $F3, $F6, $6A, $F3, $FA, $6B, $F3, $FE, $6C
+FF14	                	db	$F4, $07, $6D, $F4, $10, $6E, $F4, $18, $6F, $F4
+FF1E	                	db	$1F, $47, $F2, $B3, $70, $F2, $B3, $46, $F3, $D9
+FF28	                	db	$43, $F2, $D1, $65
+FF2C	                Table_2ByteArgs:
+FF2C	                	db	$F2, $D1, $00, $45, $F3, $42, $44, $F3, $11, $42
+FF36	                	db	$F2, $E9, $41
+FF39	                Table_DecimalArgs:
+FF39	                	db	$F2, $DE, $00, $67, $F3, $42, $68, $F3, $42, $66
+FF43	                	db	$F3, $11, $63, $F2, $E9, $64, $F2, $E9, $61, $F2
+FF4D	                	db	$DE, $62, $F2
+FF50	                Table_Helper_A:
+FF50	                	db	$DE, $00, $11, $F3, $B6, $33, $F3, $B6, $13, $F3
+FF5A	                	db	$D4, $12, $F3, $D4, $53, $F3, $C4, $51, $F3, $96
+FF64	                	db	$52, $F3, $96, $00
+FF68	                Table_Helper_B:
+FF68	                	db	$45, $F3, $BC, $44, $F3, $CA, $42, $F3, $9C, $41
+FF72	                	db	$F3, $9C, $00, $67, $F3, $AA, $68, $F3, $B0, $66
+FF7C	                	db	$F3, $C4, $63, $F3, $90, $64, $F3, $8A, $61, $F3
+FF86	                	db	$90
+FF87	                Table_Helper_C:
+FF87	                	db	$62, $F3, $8A, $00, $41, $F6, $B3, $53, $F6, $C2
+FF91	                	db	$13, $F6, $C2, $12, $F6, $C2, $31, $F6, $C2, $32
+FF9B	                	db	$F6, $C2, $43, $F6, $96, $51, $F6, $C2, $33, $F6
+FFA5	                	db	$72, $52, $F6, $C2, $42, $F6, $E2, $11, $F6, $65
+FFAF	                	db	$00
+FFB0	                Table_FormatterDispatch:
+FFB0	                	db	$51, $FC, $52, $52, $FC, $5D, $11, $FC, $AC, $53
+FFBA	                	db	$FC, $EB, $13, $FC, $CE, $12, $FC, $D5, $00, $D1
+FFC4	                	db	$FC, $74, $D2, $FC, $74, $B3, $FC, $B1, $D3, $FC
+FFCE	                	db	$F1, $93, $FC, $E0, $92, $FC, $E0, $59, $FC, $74
+FFD8	                	db	$5A, $FC, $74, $1B, $FC, $E0, $1A, $FC
+FFE0	                Vectors:
+FFE0	                	dw	H11Vec_00, LFFFF, LFFFF, $FE8E, $F764
+FFEA	                	dw	Reset, Reset, Reset, Reset, Table_FEC4
+FFF4	                	dw	Reset, Reset, Reset, Reset, Reset
+FFFE	                	db	$F0
+FFFF	                LFFFF	db	$00
+
+	end
