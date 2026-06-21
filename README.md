@@ -1,4 +1,4 @@
-# LHS Hotplate Controller
+# Open Dataplate Controller
 
 Open-source Python tooling and reverse-engineering notes for LHS-series digital hotplate / stirrer serial interfaces. This project packages a firmware-derived command set, an interactive REPL, a desktop GUI, protocol documentation, and annotated ROM notes.
 
