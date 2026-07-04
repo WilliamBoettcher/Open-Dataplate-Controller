@@ -21,7 +21,7 @@ The observed LHS-family hardware exposes the serial interface on a 4-position RJ
 ```text
 Rear view, plate upright
 
-+----------RJ11 jack----------+
++---RJ11 jack---+
 | 1 | 2 | 3 | 4 |
 +---+---+---+---+
   |   |   |   |
